@@ -18,6 +18,20 @@ Don't restate it here, and don't infer requirements from the code when the doc s
 otherwise — the doc wins. One full ingestion at the start of a session is the intended way
 to hold it.
 
+Reading it well (checked 2026-11-30):
+
+- The output is large (~70 KB). Capture it whole, to a file if needed, rather than
+  truncating it.
+- Most `[[refs]]` on the page (`Schema`, `Interface Agent`, `Profile, Configuration`, …)
+  are blocks inside the page itself, so the one read already holds them; `show --page` on
+  those titles returns page-not-found. Two refs are separate pages worth pulling:
+  `Cog-Graphs Quick Reference Page` (the section index, for briefing subagents) and
+  `Cog-Graphs: What is the dev loop?`. Fetch either with `--page "<title>"`, or with
+  `show --id <db/id>` using the id from the Referenced Entities footer.
+- `logseq` on the PATH may be Bounded-Graph-Access, a shim that withholds content in place
+  as `[not included]` or `[excluded]`. A thin result can mean "not visible" rather than
+  "not there"; say which.
+
 ## Where everything is
 
 | Path | What it is |
